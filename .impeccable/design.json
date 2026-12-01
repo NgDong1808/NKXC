@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T09:02:00Z",
+  "title": "Design System: NKXC",
+  "extensions": {
+    "colorMeta": {
+      "forest-deep": {
+        "role": "primary",
+        "displayName": "Station Forest Deep",
+        "canonical": "#0F3D3E",
+        "tonalRamp": ["#061B1C", "#09292A", "#0F3D3E", "#175254", "#367678", "#699E9F", "#AED0D1", "#E4F0F0"]
+      },
+      "forest-mid": {
+        "role": "primary",
+        "displayName": "Station Forest Mid",
+        "canonical": "#175254",
+        "tonalRamp": ["#082324", "#0F3D3E", "#175254", "#246B6E", "#448B8E", "#77B1B3", "#B5D8D9", "#E8F4F4"]
+      },
+      "forest-soft": {
+        "role": "primary",
+        "displayName": "Station Forest Soft",
+        "canonical": "#DCE8E8",
+        "tonalRamp": ["#133637", "#235556", "#3D7778", "#639B9C", "#91BCBD", "#B8D5D6", "#DCE8E8", "#F2F7F7"]
+      },
+      "forest-muted-on-dark": {
+        "role": "primary",
+        "displayName": "Canopy Mist On Dark",
+        "canonical": "#CFE4E5",
+        "tonalRamp": ["#113537", "#215457", "#3A7679", "#5E9A9D", "#8BBCBF", "#B0D4D6", "#CFE4E5", "#F0F7F7"]
+      },
+      "signal-orange": {
+        "role": "secondary",
+        "displayName": "Signal Orange",
+        "canonical": "#C2410C",
+        "tonalRamp": ["#3D1202", "#682005", "#9E3409", "#C2410C", "#E25E28", "#F39068", "#FAC3AC", "#FDEBE3"]
+      },
+      "signal-orange-bright": {
+        "role": "secondary",
+        "displayName": "Signal Orange Bright",
+        "canonical": "#C2410C",
+        "tonalRamp": ["#3D1202", "#682005", "#9E3409", "#C2410C", "#E25E28", "#F39068", "#FAC3AC", "#FDEBE3"]
+      },
+      "signal-orange-tint": {
+        "role": "secondary",
+        "displayName": "Signal Orange Tint",
+        "canonical": "#FDE9E1",
+        "tonalRamp": ["#451504", "#782608", "#AC380E", "#D95626", "#EE825A", "#F6AE93", "#FAD2C2", "#FDE9E1"]
+      },
+      "signal-orange-ink": {
+        "role": "secondary",
+        "displayName": "Signal Orange Ink",
+        "canonical": "#8E2C07",
+        "tonalRamp": ["#2E0D01", "#571A04", "#8E2C07", "#B83D10", "#DC5E30", "#EE8F6C", "#F7C3AF", "#FDEAE2"]
+      },
+      "amber-tint": {
+        "role": "tertiary",
+        "displayName": "Amber Dispatch Tint",
+        "canonical": "#FDF2DC",
+        "tonalRamp": ["#3D2400", "#6B4000", "#9C5E00", "#C98212", "#E3A646", "#F1C682", "#F8E0B6", "#FDF2DC"]
+      },
+      "amber-ink": {
+        "role": "tertiary",
+        "displayName": "Amber Dispatch Ink",
+        "canonical": "#7A4800",
+        "tonalRamp": ["#2B1900", "#523000", "#7A4800", "#A86605", "#D18A22", "#E8B261", "#F5D5A3", "#FDF2DC"]
+      },
+      "low-tint": {
+        "role": "tertiary",
+        "displayName": "Low-Priority Slate Tint",
+        "canonical": "#E2ECEC",
+        "tonalRamp": ["#122B2C", "#214C4E", "#386F72", "#5A9295", "#85B3B5", "#B0CFD0", "#E2ECEC", "#F4F8F8"]
+      },
+      "low-ink": {
+        "role": "tertiary",
+        "displayName": "Low-Priority Slate Ink",
+        "canonical": "#1C4345",
+        "tonalRamp": ["#0B1E1F", "#1C4345", "#2E6366", "#4B8588", "#74A7AA", "#A4C8CA", "#D0E4E5", "#EFF6F6"]
+      },
+      "success-tint": {
+        "role": "tertiary",
+        "displayName": "Outcome Emerald Tint",
+        "canonical": "#DCF0E4",
+        "tonalRamp": ["#0A2E1C", "#114C2F", "#1E6E46", "#369264", "#62B48A", "#97D1B3", "#DCF0E4", "#F2FAF5"]
+      },
+      "success-ink": {
+        "role": "tertiary",
+        "displayName": "Outcome Emerald Ink",
+        "canonical": "#114C2F",
+        "tonalRamp": ["#072415", "#114C2F", "#1D6B44", "#338E61", "#5CB086", "#92CEB0", "#C6E8D6", "#EEF8F2"]
+      },
+      "danger-tint": {
+        "role": "tertiary",
+        "displayName": "Danger Coral Tint",
+        "canonical": "#FEE4E2",
+        "tonalRamp": ["#420A06", "#75130C", "#A61B11", "#D1382E", "#E86B62", "#F49E98", "#FAC7C3", "#FEE4E2"]
+      },
+      "danger-ink": {
+        "role": "tertiary",
+        "displayName": "Danger Coral Ink",
+        "canonical": "#A61B11",
+        "tonalRamp": ["#380805", "#6B100A", "#A61B11", "#CF352A", "#E6675E", "#F39B95", "#FAC5C1", "#FEE6E4"]
+      },
+      "bg-ivory": {
+        "role": "neutral",
+        "displayName": "Warm Ivory Canvas",
+        "canonical": "#F4F3EE",
+        "tonalRamp": ["#24231F", "#424039", "#656258", "#8B887C", "#B2AFA3", "#D5D3C8", "#E8E6DD", "#F4F3EE"]
+      },
+      "bg-ivory-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Recessed Ivory",
+        "canonical": "#E8E6DD",
+        "tonalRamp": ["#22211C", "#403E36", "#615E53", "#878376", "#AEA99C", "#CECBBF", "#E8E6DD", "#F6F5F0"]
+      },
+      "surface-paper": {
+        "role": "neutral",
+        "displayName": "Crisp Ledger Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#1F2424", "#3D4444", "#5F6767", "#848C8C", "#A9B0B0", "#CDD2D2", "#EAECEC", "#FFFFFF"]
+      },
+      "surface-tinted": {
+        "role": "neutral",
+        "displayName": "Tinted Hover Paper",
+        "canonical": "#EDEBE2",
+        "tonalRamp": ["#23221D", "#413F37", "#636055", "#898679", "#B0ACA0", "#D1CFC4", "#EDEBE2", "#F8F7F2"]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Charcoal Timetable Ink",
+        "canonical": "#152124",
+        "tonalRamp": ["#152124", "#26373B", "#3C5156", "#577075", "#799196", "#A0B4B8", "#C8D6D8", "#EDF2F3"]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Slate Secondary Ink",
+        "canonical": "#35474B",
+        "tonalRamp": ["#172326", "#35474B", "#4D6368", "#6A8287", "#8BA1A6", "#B1C2C5", "#D4DEDF", "#F1F5F5"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Track Ink",
+        "canonical": "#4B5F63",
+        "tonalRamp": ["#1A2629", "#314347", "#4B5F63", "#697F83", "#8B9FA2", "#B0BFC2", "#D4DCDF", "#F1F4F5"]
+      },
+      "border-rule": {
+        "role": "neutral",
+        "displayName": "Warm Rule Border",
+        "canonical": "#D2CFC3",
+        "tonalRamp": ["#25241F", "#444239", "#666357", "#8C897B", "#B3B0A1", "#D2CFC3", "#E7E5DD", "#F6F5F1"]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Warm Strong Border",
+        "canonical": "#B3B0A1",
+        "tonalRamp": ["#24231D", "#424036", "#646153", "#8A8777", "#B3B0A1", "#CCC9BC", "#E5E3DB", "#F5F4F0"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Clock",
+        "purpose": "Full-commitment Focus chamber countdown in tabular JetBrains Mono."
+      },
+      "headline": {
+        "displayName": "Section Headline",
+        "purpose": "Workspace section titles, sheet headers, calendar month labels, and station canopy lockup."
+      },
+      "title": {
+        "displayName": "Task Commitment Title",
+        "purpose": "Primary scannable task line inside each timetable sheet."
+      },
+      "body": {
+        "displayName": "Interface Body",
+        "purpose": "Vietnamese UI copy, instructions, subtasks, and 15px–16px iOS zoom-safe form fields."
+      },
+      "label": {
+        "displayName": "Tabular Badge & Readout Label",
+        "purpose": "Streak pills, timestamps, durations, completion fractions, and compact controls."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-elevated",
+        "value": "0 6px 20px rgba(0, 0, 0, 0.06)",
+        "purpose": "Hover state on task sheets, standalone Focus chamber container, and floating toast notifications."
+      },
+      {
+        "name": "segmented-active",
+        "value": "0 2px 5px rgba(0, 0, 0, 0.06)",
+        "purpose": "Tactile lift on the active segmented filter button."
+      },
+      {
+        "name": "bottom-tabbar-standalone",
+        "value": "0 -4px 16px rgba(0, 0, 0, 0.05)",
+        "purpose": "Upward separation on the bottom-docked thumb navigation bar in standalone iPhone PWA mode."
+      },
+      {
+        "name": "shadow-sheet",
+        "value": "0 -10px 30px rgba(0, 0, 0, 0.12)",
+        "purpose": "Modal depth for slide-up bottom sheets over the dimmed canopy backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary mechanical settle curve for view transitions (0.26s) and button press/hover feedback (0.15s–0.18s)."
+      }
+    ],
+    "breakpoints": [
+      { "name": "milestones-4col", "value": "600px" },
+      { "name": "modal-dialog", "value": "700px" },
+      { "name": "stats-4col", "value": "720px" },
+      { "name": "analytics-split", "value": "860px" },
+      { "name": "mobile-max", "value": "919px" },
+      { "name": "desktop-dispatch", "value": "920px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Signal Ignition Button",
+      "kind": "button",
+      "refersTo": "button-signal",
+      "description": "Primary high-visibility action button for starting Focus timers and committing tasks or outcomes.",
+      "html": "<button type=\"button\" class=\"ds-btn-signal\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><polygon points=\"6 4 20 12 6 20 6 4\"></polygon></svg><span>Bắt đầu</span></button>",
+      "css": ".ds-btn-signal { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: var(--signal-orange-bright, #C2410C); color: #FFFFFF; font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif); font-weight: 700; font-size: 0.84375rem; padding: 8px 13px; min-height: 40px; border: none; border-radius: var(--radius-sm, 8px); cursor: pointer; transition: background-color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-signal:hover { background-color: #9E3409; } .ds-btn-signal:active { transform: scale(0.98); } .ds-btn-signal:focus-visible { outline: 2.5px solid var(--signal-orange, #C2410C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Station Forest Button",
+      "kind": "button",
+      "refersTo": "button-forest",
+      "description": "Authoritative primary button for adding tasks, saving daily reflections, and exporting JSON backups.",
+      "html": "<button type=\"button\" class=\"ds-btn-forest\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"></line><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"></line></svg><span>Thêm việc</span></button>",
+      "css": ".ds-btn-forest { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: var(--forest-deep, #0F3D3E); color: #FFFFFF; font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif); font-weight: 700; font-size: 0.84375rem; padding: 8px 13px; min-height: 40px; border-radius: var(--radius-sm, 8px); border: 1px solid rgba(255, 255, 255, 0.24); cursor: pointer; transition: background-color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-forest:hover { background-color: var(--forest-mid, #175254); } .ds-btn-forest:active { transform: scale(0.98); } .ds-btn-forest:focus-visible { outline: 2.5px solid var(--signal-orange, #C2410C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outlined Paper Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary structural button on paper surfaces for navigation arrows, modal dismissal, and file import.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Nhập tệp khôi phục (.json)</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: var(--surface-paper, #FFFFFF); color: var(--ink-primary, #152124); border: 1.5px solid var(--border-strong, #B3B0A1); font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif); font-weight: 600; font-size: 0.875rem; padding: 9px 14px; min-height: 44px; border-radius: var(--radius-sm, 8px); cursor: pointer; transition: border-color 0.18s ease, background-color 0.18s ease; } .ds-btn-outline:hover { border-color: var(--forest-deep, #0F3D3E); background-color: var(--surface-tinted, #EDEBE2); } .ds-btn-outline:focus-visible { outline: 2.5px solid var(--signal-orange, #C2410C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Daily Habit Chip",
+      "kind": "chip",
+      "refersTo": "habit-chip",
+      "description": "One-tap recurring daily habit toggle chip with nested check indicator in both pending and completed states.",
+      "html": "<div class=\"ds-habit-demo\"><button type=\"button\" class=\"ds-habit-chip\" aria-pressed=\"false\"><span class=\"ds-habit-check\"></span><span>Vận động thể chất 30p</span></button><button type=\"button\" class=\"ds-habit-chip ds-completed\" aria-pressed=\"true\"><span class=\"ds-habit-check\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"></polyline></svg></span><span>Đọc sách 20 trang</span></button></div>",
+      "css": ".ds-habit-demo { display: flex; gap: 8px; flex-wrap: wrap; } .ds-habit-chip { display: inline-flex; align-items: center; gap: 8px; background-color: var(--surface-paper, #FFFFFF); border: 1.5px solid var(--border-rule, #D2CFC3); border-radius: var(--radius-md, 12px); padding: 8px 12px; min-height: 42px; font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif); font-size: 0.875rem; font-weight: 600; color: var(--ink-primary, #152124); cursor: pointer; transition: background-color 0.16s ease, border-color 0.16s ease; } .ds-habit-chip:hover { border-color: var(--forest-deep, #0F3D3E); } .ds-habit-chip:focus-visible { outline: 2.5px solid var(--signal-orange, #C2410C); outline-offset: 2px; } .ds-habit-check { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border-strong, #B3B0A1); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; } .ds-habit-chip.ds-completed { background-color: var(--forest-deep, #0F3D3E); border-color: var(--forest-deep, #0F3D3E); color: #FFFFFF; } .ds-habit-chip.ds-completed .ds-habit-check { background-color: var(--signal-orange-bright, #C2410C); border-color: var(--signal-orange-bright, #C2410C); color: #FFFFFF; }"
+    },
+    {
+      "name": "Timetable Form Input",
+      "kind": "input",
+      "refersTo": "form-input",
+      "description": "Recessed warm-ivory text and time input that brightens to crisp white paper with a forest border on focus.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-input-demo\">Tên công việc cụ thể</label><input id=\"ds-input-demo\" type=\"text\" class=\"ds-input\" value=\"Thiết kế báo cáo KPI tháng 12\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; max-width: 360px; font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif); } .ds-label { font-size: 0.875rem; font-weight: 700; color: var(--ink-primary, #152124); } .ds-input { width: 100%; padding: 11px 13px; min-height: 44px; background-color: var(--bg-ivory, #F4F3EE); border: 1.5px solid var(--border-strong, #B3B0A1); border-radius: var(--radius-sm, 8px); color: var(--ink-primary, #152124); font-family: inherit; font-size: 0.9375rem; caret-color: var(--signal-orange, #C2410C); } .ds-input:focus { background-color: #FFFFFF; border-color: var(--forest-deep, #0F3D3E); } .ds-input:focus-visible { outline: 2.5px solid var(--signal-orange, #C2410C); outline-offset: 2px; }"
+    },
+    {
+      "name": "Adaptive 5-Tab Navigation Bar",
+      "kind": "nav",
+      "description": "5-destination navigation bar with active forest-soft pill highlight, top-docked in web browsers and bottom-docked in standalone iPhone PWA mode.",
+      "html": "<nav class=\"ds-tabbar\" aria-label=\"Điều hướng chính\"><button type=\"button\" class=\"ds-tab active\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"></line><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"></line><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"></line><line x1=\"3\" y1=\"6\" x2=\"3.01\" y2=\"6\"></line><line x1=\"3\" y1=\"12\" x2=\"3.01\" y2=\"12\"></line><line x1=\"3\" y1=\"18\" x2=\"3.01\" y2=\"18\"></line></svg><span>Hôm nay</span></button><button type=\"button\" class=\"ds-tab\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"></rect><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"></line><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"></line><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"></line></svg><span>Lịch</span></button><button type=\"button\" class=\"ds-tab\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><polyline points=\"12 6 12 12 16 14\"></polyline></svg><span>Focus</span></button></nav>",
+      "css": ".ds-tabbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #FFFFFF; border: 1.5px solid var(--border-rule, #D2CFC3); border-radius: 12px; padding: 6px; max-width: 360px; font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif); } .ds-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; min-height: 52px; border: none; background: transparent; border-radius: var(--radius-sm, 8px); color: var(--ink-muted, #4B5F63); font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; } .ds-tab:hover { color: var(--forest-deep, #0F3D3E); } .ds-tab.active { color: var(--forest-deep, #0F3D3E); background-color: var(--forest-soft, #DCE8E8); } .ds-tab:focus-visible { outline: 2.5px solid var(--signal-orange, #C2410C); outline-offset: 2px; } .ds-tab svg { width: 22px; height: 22px; }"
+    },
+    {
+      "name": "Shinkansen Chrono-Timetable Row & Outcome Stamp",
+      "kind": "custom",
+      "refersTo": "task-sheet",
+      "description": "Signature 3-column railway timetable task row with tabular departure time, station node on a 2px spine, priority/time capsules, and ticket-stub outcome stamp.",
+      "html": "<div class=\"ds-rail\"><article class=\"ds-row\"><div class=\"ds-time\">08:00<span class=\"ds-est\">45p</span></div><div class=\"ds-node-col\"><span class=\"ds-node\"></span></div><div class=\"ds-task-sheet\"><div class=\"ds-task-head\"><span class=\"ds-check\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"20 6 9 17 4 12\"></polyline></svg></span><div><h3 class=\"ds-task-title\">Thiết lập mục tiêu trọng tâm tháng</h3><div class=\"ds-badges\"><span class=\"ds-badge ds-badge-high\">Ưu tiên cao</span><span class=\"ds-badge ds-badge-time\">Thực tế: 50p / 45p</span></div></div></div><div class=\"ds-stamp\"><span class=\"ds-stamp-code\">ĐẠT KẾT QUẢ</span><span>Chốt 3 KPI cốt lõi và phân bổ lịch tuần</span></div></div></article></div>",
+      "css": ".ds-rail { position: relative; padding: 4px 0; font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif); } .ds-rail::before { content: ''; position: absolute; left: 72px; top: 0; bottom: 0; width: 2px; background-color: var(--forest-deep, #0F3D3E); } .ds-row { display: grid; grid-template-columns: 58px 28px 1fr; align-items: start; gap: 4px; } .ds-time { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 0.875rem; font-weight: 700; color: var(--forest-deep, #0F3D3E); padding-top: 14px; text-align: right; padding-right: 4px; } .ds-est { display: block; font-size: 0.75rem; font-weight: 500; color: var(--ink-muted, #4B5F63); margin-top: 2px; } .ds-node-col { display: flex; justify-content: center; padding-top: 17px; position: relative; z-index: 1; } .ds-node { width: 14px; height: 14px; border-radius: 50%; background-color: var(--signal-orange-bright, #C2410C); border: 3px solid var(--signal-orange, #C2410C); } .ds-task-sheet { background-color: var(--surface-paper, #FFFFFF); border: 1.5px solid var(--border-rule, #D2CFC3); border-radius: var(--radius-md, 12px); padding: 14px 16px; transition: border-color 0.16s ease, box-shadow 0.16s ease; } .ds-task-sheet:hover { border-color: var(--forest-mid, #175254); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06); } .ds-task-head { display: flex; align-items: flex-start; gap: 12px; } .ds-check { width: 26px; height: 26px; min-width: 26px; border-radius: 8px; border: 2px solid var(--forest-deep, #0F3D3E); background-color: var(--forest-deep, #0F3D3E); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; } .ds-task-title { margin: 0; font-size: 1.03125rem; font-weight: 700; color: var(--ink-primary, #152124); line-height: 1.35; } .ds-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .ds-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; } .ds-badge-high { background-color: var(--signal-orange-tint, #FDE9E1); color: var(--signal-orange-ink, #8E2C07); } .ds-badge-time { background-color: var(--bg-ivory-subtle, #E8E6DD); color: var(--ink-secondary, #35474B); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; } .ds-stamp { margin-top: 10px; background-color: var(--success-tint, #DCF0E4); color: var(--success-ink, #114C2F); border: 1px solid #B3DEC4; border-radius: 8px; padding: 8px 12px; font-size: 0.84375rem; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; } .ds-stamp-code { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.75rem; font-weight: 800; background-color: var(--success-ink, #114C2F); color: #FFFFFF; padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Canopy Live Focus Dock",
+      "kind": "custom",
+      "description": "Always-visible header dispatch bar pairing a live status dot, bound task title, and tabular Pomodoro readout.",
+      "html": "<div class=\"ds-dock\"><div class=\"ds-dock-info\"><div class=\"ds-dock-status\"><span class=\"ds-dot\"></span><span>Đang bấm giờ làm việc thực tế</span></div><div class=\"ds-dock-task\">09:30 · Tập trung xử lý dự án chuyên môn</div></div><div class=\"ds-dock-controls\"><span class=\"ds-readout\">24:18</span><button type=\"button\" class=\"ds-dock-btn\">Tạm dừng</button></div></div>",
+      "css": ".ds-dock { background-color: #14494B; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: var(--radius-md, 12px); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif); color: #FFFFFF; } .ds-dock-info { min-width: 170px; flex: 1; } .ds-dock-status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--forest-muted-on-dark, #CFE4E5); font-weight: 600; } .ds-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #FF7A45; outline: 3px solid rgba(255, 122, 69, 0.35); } .ds-dock-task { font-size: 0.9375rem; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34ch; } .ds-dock-controls { display: flex; align-items: center; gap: 8px; } .ds-readout { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; } .ds-dock-btn { background-color: var(--signal-orange-bright, #C2410C); color: #FFFFFF; font-family: inherit; font-weight: 700; font-size: 0.84375rem; padding: 8px 13px; min-height: 40px; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.18s ease; } .ds-dock-btn:hover { background-color: #9E3409; } .ds-dock-btn:focus-visible { outline: 2.5px solid #FFFFFF; outline-offset: 2px; }"
+    },
+    {
+      "name": "KPI Stat Datum Card",
+      "kind": "card",
+      "refersTo": "panel-box",
+      "description": "Flat bordered monthly analytics KPI block pairing a large tabular metric with a concise Vietnamese caption.",
+      "html": "<div class=\"ds-stat-card\"><div class=\"ds-stat-val\">14h 35p</div><div class=\"ds-stat-cap\">Tổng giờ làm thực tế</div></div>",
+      "css": ".ds-stat-card { background-color: var(--surface-paper, #FFFFFF); border: 1.5px solid var(--border-rule, #D2CFC3); border-radius: var(--radius-md, 12px); padding: 16px; max-width: 220px; font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif); } .ds-stat-val { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 1.875rem; font-weight: 800; color: var(--forest-deep, #0F3D3E); line-height: 1.15; } .ds-stat-cap { font-size: 0.875rem; font-weight: 600; color: var(--ink-secondary, #35474B); margin-top: 6px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sổ Lịch Tàu Shinkansen (The JR Dispatch Timetable)",
+    "overview": "NKXC approaches personal work and discipline with the calm, mechanical clarity of a Japanese high-speed rail timetable and station canopy. Instead of floating disconnected to-do cards on an indeterminate canvas, every commitment is anchored to a continuous vertical chrono-rail with explicit departure times, planned versus actual focus minutes, and stamped outcome records. High-density utility meets tactile paper-and-ink legibility, built specifically for effortless one-handed thumb operation as a standalone iPhone PWA as well as two-column desktop dispatch.\n\nThe visual world balances deep station-signage forest teal (--forest-deep) with warm mist-ivory ledger paper (--bg-ivory) and high-contrast burnt signal orange (--signal-orange / --signal-orange-bright) reserved strictly for live ignition states, urgent priority markers, and active streak momentum—calibrated for crisp WCAG AA contrast with white labels and sunlit mobile legibility. The system rejects decorative gradients, glassmorphism blur, hero marketing banners, and ornamental eyebrows above section headings.",
+    "keyCharacteristics": [
+      "Chrono-Rail Spine: Tasks lock onto a continuous 2px vertical track with circular station nodes (14px) and right-aligned tabular timestamps.",
+      "Station Canopy Authority: A solid deep-teal header (--forest-deep) houses brand identity, live Streak/Freeze pills, and an always-ready Focus Dock in the first viewport.",
+      "Outcome Stamp Discipline: Completed work displays a structured ticket-stub outcome stamp pairing a monospace badge with concrete results rather than a bare checkmark.",
+      "Dual-Voice Vietnamese & Tabular Type: Crisp Vietnamese geometric sans-serif (Be Vietnam Pro) handles UI prose while JetBrains Mono (tabular-nums) governs every clock, duration, date, and metric.",
+      "Context-Aware iOS & Web Navigation: Flex-ordered top navigation strip directly below the canopy in standard mobile/desktop browsers (order: -1) that automatically locks into a 100dvh app-shell bottom thumb-bar (order: 2 with env(safe-area-inset-bottom)) when installed as a standalone iPhone Home Screen PWA."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Scarcity Rule",
+        "body": "Signal orange (--signal-orange and --signal-orange-bright) is strictly reserved for active timer ignition, Streak momentum, high-priority alerts, and focus indicators—never for passive containers or decorative backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Canopy Contrast Rule",
+        "body": "Dark surfaces (--forest-deep and #14494B) appear only in the top Station Canopy, the dedicated Focus Chamber, and completed/selected badges; main workspaces always rest on warm ivory (--bg-ivory) with crisp white paper sheets (--surface-paper).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tint-and-Ink Pairing Rule",
+        "body": "Semantic status capsules and stamps never put saturated raw hues behind dark text; always pair a high-lightness tint (--signal-orange-tint, --amber-tint, --success-tint) with its dedicated deep ink (--signal-orange-ink, --amber-ink, --success-ink).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Every clock readout, schedule timestamp (09:30), duration estimate (45p), calendar day number, heatmap cell, and completion fraction (8/10) must use JetBrains Mono with font-variant-numeric: tabular-nums so digits never jitter during countdowns or vertical scans.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Kicker Rule",
+        "body": "Section headings stand on their own weight (1.25rem, 800, --forest-deep) with asymmetrical vertical rhythm (22px top margin, 10px bottom margin); never place uppercase eyebrow labels or decorative kickers above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Crisp-Border-First Rule",
+        "body": "Cards, panels, habit chips, and KPI blocks sit flat at rest with 1.5px solid var(--border-rule) borders; never apply resting drop shadows to list items or grid cells, and never use backdrop-filter glass blur.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do anchor scheduled daily tasks onto the 3-column .timetable-rail (58px 28px 1fr) with right-aligned JetBrains Mono timestamps and explicit estimated vs. actual minutes.",
+      "Do apply font-variant-numeric: tabular-nums (.mono-num) on every timer, clock, date, fraction, percentage, and calendar/heatmap cell.",
+      "Do preserve 40px–44px minimum touch heights on interactive controls and honor env(safe-area-inset-top) and env(safe-area-inset-bottom) alongside the standalone 100dvh app-shell navigation rule.",
+      "Do pair completed tasks with the .outcome-stamp block so outcomes and actual focus minutes remain visibly first-class alongside completion status.",
+      "Do keep section headers clean with asymmetrical spacing (22px above, 10px below) and 800-weight --forest-deep titles."
+    ],
+    "donts": [
+      "Don't place uppercase kickers, eyebrows, or micro-badges above .section-title headings.",
+      "Don't flood workspaces or passive cards with --signal-orange-bright; reserve signal orange strictly for primary timer/save actions, high-priority indicators, active streaks, peak heatmap cells, and focus rings.",
+      "Don't introduce backdrop-filter blur, frosted glass modals, decorative background gradients, or resting drop shadows on default cards and list items.",
+      "Don't use external icon fonts or emoji glyphs for UI chrome; use crisp 2px–2.5px stroke inline SVGs matching the station-signage line weight.",
+      "Don't allow synthetic demo data to masquerade as user history—always surface .demo-top-pill and .sample-banner with one-tap clear actions whenever sample state is active."
+    ]
+  }
+}

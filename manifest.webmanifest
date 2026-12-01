@@ -1,0 +1,36 @@
+{
+  "name": "NKXC — Quản Lý Công Việc & Kỷ Luật",
+  "short_name": "NKXC",
+  "description": "Trạm điều phối công việc theo khung giờ, đồng hồ Focus, mục tiêu hằng ngày, lịch và chuỗi Streak cá nhân trên iPhone.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F3D3E",
+  "theme_color": "#0F3D3E",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

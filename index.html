@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NKXC — Lộ Trình Công Việc, Mục Tiêu &amp; Chuỗi Kỷ Luật</title>
+  <meta name="description" content="Ứng dụng quản lý công việc theo khung giờ, đồng hồ tập trung Pomodoro, mục tiêu hằng ngày, lịch tháng và chuỗi Streak cài đặt trực tiếp trên iPhone.">
+  <meta name="theme-color" content="#0F3D3E">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NKXC">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="station-header" id="station-canopy">
+    <div class="station-inner">
+      <div class="station-top-row">
+        <div class="brand-cluster">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F4F3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="4" x2="7" y2="20"></line>
+              <circle cx="7" cy="8" r="2.5" fill="#E25822" stroke="#E25822"></circle>
+              <circle cx="7" cy="16" r="2" fill="#F4F3EE"></circle>
+              <line x1="12" y1="8" x2="20" y2="8"></line>
+              <line x1="12" y1="16" x2="18" y2="16"></line>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">NKXC Lộ Trình</h1>
+            <p class="brand-date" id="header-date-label">Thứ Ba, 01/12/2026</p>
+          </div>
+        </div>
+        <div class="streak-cluster">
+          <button type="button" class="streak-pill" id="header-streak-btn" title="Xem thống kê chuỗi kỷ luật">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 2C13.5 2 15.5 6.2 13 9.5C11.2 11.8 9.5 10.5 9.5 8C6.5 10.2 5.5 14 7.5 17.5C9.1 20.3 12.6 21.5 15.8 20.2C19.2 18.8 20.5 14.5 18.5 10.5C17.2 7.8 14.8 4.8 13.5 2Z"/>
+            </svg>
+            <span id="streak-count-text">0 NGÀY</span>
+          </button>
+          <span class="freeze-pill" id="freeze-count-pill" title="Vé bảo vệ chuỗi khi bận đột xuất">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span id="freeze-count-text">2 Bảo vệ</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="focus-dock" role="region" aria-label="Khay đồng hồ tập trung nhanh">
+        <div class="focus-dock-info">
+          <div class="focus-dock-status">
+            <span class="live-dot" id="dock-live-dot"></span>
+            <span id="dock-status-label">Sẵn sàng bấm giờ làm việc thực tế</span>
+          </div>
+          <div class="focus-dock-task" id="dock-task-title">Chọn công việc bên dưới để tính giờ tập trung</div>
+        </div>
+        <div class="focus-dock-controls">
+          <span class="focus-readout" id="dock-timer-readout">25:00</span>
+          <button type="button" class="btn-signal" id="dock-toggle-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <span id="dock-toggle-text">Bắt đầu</span>
+          </button>
+          <button type="button" class="btn-forest" id="open-add-task-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Thêm việc</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- VIEW 1: HÔM NAY (LỘ TRÌNH & MỤC TIÊU NGÀY) -->
+    <section class="view-panel active" id="view-today" aria-labelledby="heading-today-habits">
+      <div class="section-header first">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2 class="section-title" id="heading-today-habits">Mục tiêu hằng ngày</h2>
+          <button type="button" class="demo-top-pill" id="top-sample-pill" hidden title="Nhấn để xóa dữ liệu mẫu và bắt đầu mới">
+            <span>Dữ liệu mẫu · Xóa</span>
+          </button>
+        </div>
+        <button type="button" class="btn-outline" id="open-habit-modal-btn" style="min-height:36px;padding:6px 11px;font-size:0.8125rem;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Thói quen</span>
+        </button>
+      </div>
+      <div class="habits-bar" id="today-habits-list" role="group" aria-label="Danh sách thói quen mỗi ngày"></div>
+
+      <div class="today-layout" id="today-workspace">
+        <div>
+          <div class="section-header" style="margin-top:16px;">
+            <h2 class="section-title" id="timetable-date-heading">Lộ trình hôm nay</h2>
+            <div class="segmented" role="tablist" aria-label="Lọc công việc">
+              <button type="button" class="seg-btn active" data-filter="all">Tất cả</button>
+              <button type="button" class="seg-btn" data-filter="pending">Đang chờ</button>
+              <button type="button" class="seg-btn" data-filter="done">Đã đạt</button>
+            </div>
+          </div>
+
+          <div class="timetable-rail" id="today-timetable-list"></div>
+        </div>
+
+        <aside>
+          <div class="section-header">
+            <h2 class="section-title">Phản tư &amp; Tổng kết ngày</h2>
+          </div>
+          <div class="panel-box">
+            <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:8px;">
+              Đánh giá mức độ kỷ luật và ghi lại kết quả đáng chú ý nhất trong ngày <strong id="review-date-display" class="mono-num"></strong>.
+            </p>
+            <div class="star-row" id="daily-review-stars" role="radiogroup" aria-label="Chấm điểm ngày làm việc từ 1 đến 5 sao"></div>
+            <div class="form-field">
+              <label for="daily-review-win">Kết quả trọng tâm đạt được</label>
+              <input type="text" id="daily-review-win" class="form-input" placeholder="VD: Hoàn tất 100% báo cáo tháng trước 16h">
+            </div>
+            <div class="form-field">
+              <label for="daily-review-note">Bài học rút ra / Điều cần cải thiện ngày mai</label>
+              <textarea id="daily-review-note" class="form-textarea" placeholder="Ghi ngắn gọn nguyên nhân xao nhãng hoặc cách tối ưu thời gian..."></textarea>
+            </div>
+            <button type="button" class="btn-forest" id="save-review-btn" style="width:100%;">Lưu nhật ký phản tư</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LỊCH THÁNG -->
+    <section class="view-panel" id="view-calendar" aria-labelledby="cal-month-title">
+      <div class="calendar-layout">
+        <div class="panel-box">
+          <div class="cal-nav">
+            <button type="button" class="btn-outline" id="cal-prev-btn" aria-label="Tháng trước">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <h2 class="cal-month-label" id="cal-month-title">Tháng 12 / 2026</h2>
+            <button type="button" class="btn-outline" id="cal-next-btn" aria-label="Tháng sau">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+          </div>
+          <div class="cal-grid" id="calendar-grid"></div>
+          <div style="display:flex;gap:16px;margin-top:14px;font-size:0.8125rem;color:var(--ink-secondary);flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="cal-dot done"></span> Việc đã hoàn thành</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><span class="cal-dot"></span> Việc đang lên lịch</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-header first">
+            <h2 class="section-title" id="selected-day-heading">Chi tiết ngày đang chọn</h2>
+            <button type="button" class="btn-signal" id="add-task-for-selected-day">Thêm việc ngày này</button>
+          </div>
+          <div id="selected-day-tasks" class="timetable-rail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ĐỒNG HỒ FOCUS / POMODORO -->
+    <section class="view-panel" id="view-focus" aria-labelledby="heading-focus-station">
+      <div class="section-header first" style="justify-content:center;">
+        <h2 class="section-title" id="heading-focus-station">Buồng tập trung bấm giờ thực tế</h2>
+      </div>
+      <div class="focus-station">
+        <div class="focus-mode-pills" role="tablist" aria-label="Chế độ hẹn giờ">
+          <button type="button" class="mode-pill active" data-minutes="25">Pomodoro 25 phút</button>
+          <button type="button" class="mode-pill" data-minutes="50">Deep Work 50 phút</button>
+          <button type="button" class="mode-pill" data-minutes="15">Nước rút 15 phút</button>
+        </div>
+
+        <div class="form-field" style="max-width:460px;margin:0 auto 12px;">
+          <label for="focus-task-select" style="color:var(--forest-muted-on-dark);">Gắn thời gian làm vào công việc</label>
+          <select id="focus-task-select" class="form-select" style="background:#FFFFFF;color:var(--ink-primary);font-weight:600;"></select>
+        </div>
+
+        <div class="giant-clock" id="main-focus-clock">25:00</div>
+
+        <div class="focus-progress-track" aria-hidden="true">
+          <div class="focus-progress-bar" id="main-focus-progress"></div>
+        </div>
+
+        <div class="focus-btn-row">
+          <button type="button" class="btn-signal" id="focus-main-toggle" style="min-width:150px;">Bắt đầu tập trung</button>
+          <button type="button" class="btn-ghost-dark" id="focus-log-partial-btn">Lưu số phút đã chạy</button>
+          <button type="button" class="btn-ghost-dark" id="focus-reset-btn">Đặt lại</button>
+        </div>
+        <p style="text-align:center;font-size:0.84375rem;color:var(--forest-muted-on-dark);margin-top:18px;" id="focus-session-hint">
+          Mỗi phiên hoàn thành hoặc bấm "Lưu số phút đã chạy" sẽ cộng thẳng vào thời gian thực tế của đầu việc và thống kê tháng.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW 4: THỐNG KÊ THÁNG & CHUỖI STREAK -->
+    <section class="view-panel" id="view-stats" aria-labelledby="heading-month-stats">
+      <div class="section-header first">
+        <h2 class="section-title" id="heading-month-stats">Thống kê hiệu suất tháng &amp; Chuỗi Streak</h2>
+        <select id="stats-month-select" class="form-select" style="width:auto;min-width:170px;font-weight:700;" aria-label="Chọn tháng thống kê"></select>
+      </div>
+
+      <div class="stats-summary-strip">
+        <div class="stat-datum">
+          <div class="stat-value" id="stat-completed-count">0/0</div>
+          <div class="stat-caption">Công việc hoàn thành</div>
+        </div>
+        <div class="stat-datum">
+          <div class="stat-value" id="stat-completion-rate">0%</div>
+          <div class="stat-caption">Tỷ lệ đạt kết quả</div>
+        </div>
+        <div class="stat-datum">
+          <div class="stat-value" id="stat-focus-hours">0h 00p</div>
+          <div class="stat-caption">Tổng giờ làm thực tế</div>
+        </div>
+        <div class="stat-datum">
+          <div class="stat-value" id="stat-best-streak">0 ngày</div>
+          <div class="stat-caption" id="stat-streak-sub">Kỷ lục Streak cá nhân</div>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="panel-box">
+          <h3 class="section-title" style="font-size:1.125rem;margin-bottom:6px;">Bản đồ nhiệt năng suất trong tháng</h3>
+          <p style="font-size:0.84375rem;color:var(--ink-secondary);">Màu càng đậm thể hiện số việc hoàn tất và số phút tập trung trong ngày càng cao.</p>
+          <div class="heatmap-wrap" id="monthly-heatmap"></div>
+        </div>
+
+        <div class="panel-box">
+          <h3 class="section-title" style="font-size:1.125rem;margin-bottom:6px;">Phân bổ theo mức độ ưu tiên</h3>
+          <p style="font-size:0.84375rem;color:var(--ink-secondary);">Đối chiếu tỷ lệ giải quyết việc Quan trọng / Cao so với việc thường.</p>
+          <div class="prio-bars" id="priority-breakdown-bars"></div>
+
+          <h3 class="section-title" style="font-size:1.125rem;margin-top:24px;margin-bottom:6px;">Vé bảo vệ chuỗi (Streak Freeze)</h3>
+          <p style="font-size:0.84375rem;color:var(--ink-secondary);margin-bottom:10px;">
+            Sử dụng vé bảo vệ để giữ chuỗi ngày liên tiếp khi bạn ốm hoặc có lịch bận bất khả kháng hôm qua.
+          </p>
+          <button type="button" class="btn-outline" id="use-freeze-btn" style="width:100%;">Kích hoạt bảo vệ cho ngày hôm qua</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Cột mốc kỷ luật Streak</h2>
+      </div>
+      <div class="milestone-row" id="streak-milestones-grid"></div>
+    </section>
+
+    <!-- VIEW 5: CÀI ĐẶT IPHONE & SAO LƯU DỮ LIỆU -->
+    <section class="view-panel" id="view-backup" aria-labelledby="heading-iphone-setup">
+      <div class="today-layout">
+        <div class="panel-box">
+          <h2 class="section-title" id="heading-iphone-setup" style="margin-bottom:12px;">Tải ứng dụng về màn hình chính iPhone</h2>
+          <p style="font-size:0.9375rem;color:var(--ink-secondary);margin-bottom:16px;">
+            NKXC được đóng gói chuẩn <strong>Progressive Web App (PWA)</strong>. Khi cài từ Safari trên iPhone, ứng dụng mở toàn màn hình riêng biệt không có thanh địa chỉ trình duyệt và chạy mượt ngay cả khi bật chế độ máy bay.
+          </p>
+          <ol style="padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:0.9375rem;color:var(--ink-primary);">
+            <li>Mở đường link GitHub Pages của bạn bằng trình duyệt <strong>Safari</strong> trên iPhone.</li>
+            <li>Chạm vào nút <strong>Chia sẻ (Share)</strong> ở thanh dưới cùng của Safari (biểu tượng hình vuông có mũi tên hướng lên).</li>
+            <li>Cuộn xuống chọn <strong>Thêm vào MH chính (Add to Home Screen)</strong> rồi nhấn <strong>Thêm (Add)</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="panel-box">
+          <h2 class="section-title" style="margin-bottom:12px;">Sao lưu &amp; Khôi phục an toàn (iCloud / Files)</h2>
+          <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:16px;">
+            Dữ liệu được lưu trực tiếp trên máy của bạn. Hãy xuất tệp <code>.json</code> định kỳ lưu vào ứng dụng <strong>Tệp (Files / iCloud Drive)</strong> trên iPhone để chuyển máy hoặc khôi phục bất cứ lúc nào.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button type="button" class="btn-forest" id="export-json-btn">Xuất tệp sao lưu (.json)</button>
+            <label for="import-json-input" class="btn-outline" style="cursor:pointer;text-align:center;">
+              Nhập tệp khôi phục (.json)
+            </label>
+            <input type="file" id="import-json-input" accept="application/json,.json" hidden>
+            <button type="button" class="btn-outline" id="restore-demo-btn">Nạp lại bộ dữ liệu mẫu để xem thử</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="sample-banner" id="sample-data-banner" hidden>
+      <span>Đang hiển thị <strong>dữ liệu minh họa mẫu (Synthetic Demo)</strong> để bạn xem thử lịch, biểu đồ tháng và chuỗi Streak.</span>
+      <button type="button" id="clear-sample-btn">Xóa mẫu &amp; Bắt đầu mới</button>
+    </div>
+  </main>
+
+  <!-- NAVIGATION BAR (Sticky Top on Desktop via flex order, Sticky Bottom Thumb-Bar on iPhone) -->
+  <nav class="bottom-tabbar" aria-label="Điều hướng chính">
+    <div class="tabbar-inner">
+      <button type="button" class="tab-item active" data-tab="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line>
+          <line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>
+        </svg>
+        <span>Hôm nay</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Lịch</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="focus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>Focus</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="stats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>Thống kê</span>
+      </button>
+      <button type="button" class="tab-item" data-tab="backup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>iPhone</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TASK EDITOR BOTTOM SHEET -->
+  <div class="drawer-backdrop" id="task-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="task-sheet-title">
+    <div class="bottom-sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="task-sheet-title">Thêm công việc vào lộ trình</h2>
+        <button type="button" class="btn-outline" id="close-task-sheet-btn" style="min-height:36px;padding:6px 12px;">Đóng</button>
+      </div>
+      <form id="task-form">
+        <input type="hidden" id="task-id-input">
+        <div class="form-field">
+          <label for="task-title-input">Tên công việc cụ thể</label>
+          <input type="text" id="task-title-input" class="form-input" required placeholder="VD: Thiết kế báo cáo KPI tháng 12">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="task-date-input">Ngày thực hiện</label>
+            <input type="date" id="task-date-input" class="form-input mono-num" required>
+          </div>
+          <div class="form-field">
+            <label for="task-time-input">Khung giờ bắt đầu</label>
+            <input type="time" id="task-time-input" class="form-input mono-num" value="09:00" required>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="task-est-input">Thời lượng dự kiến (phút)</label>
+            <input type="number" id="task-est-input" class="form-input mono-num" min="5" max="600" step="5" value="45" required>
+          </div>
+          <div class="form-field">
+            <label for="task-prio-input">Mức độ ưu tiên</label>
+            <select id="task-prio-input" class="form-select">
+              <option value="high">Cao / Khẩn cấp</option>
+              <option value="medium" selected>Trung bình</option>
+              <option value="low">Thấp</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="task-subtasks-input">Các bước việc con (mỗi dòng 1 việc)</label>
+          <textarea id="task-subtasks-input" class="form-textarea" style="min-height:72px;" placeholder="Tổng hợp số liệu tuần&#10;Kiểm tra đối chiếu biểu đồ"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="task-outcome-input">Kết quả đầu ra đạt được (ghi trước kỳ vọng hoặc cập nhật khi xong)</label>
+          <input type="text" id="task-outcome-input" class="form-input" placeholder="VD: Đã gửi file PDF hoàn chỉnh, đạt 100% chỉ tiêu">
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <button type="submit" class="btn-signal" style="flex:1;">Lưu vào lộ trình</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HABIT CREATOR SHEET -->
+  <div class="drawer-backdrop" id="habit-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="habit-sheet-title">
+    <div class="bottom-sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="habit-sheet-title">Quản lý mục tiêu lặp lại hằng ngày</h2>
+        <button type="button" class="btn-outline" id="close-habit-sheet-btn" style="min-height:36px;padding:6px 12px;">Đóng</button>
+      </div>
+      <form id="habit-form" style="display:flex;gap:8px;margin-bottom:16px;">
+        <input type="text" id="habit-name-input" class="form-input" required placeholder="VD: Đọc sách 20 trang, Chạy bộ 30p...">
+        <button type="submit" class="btn-forest">Thêm</button>
+      </form>
+      <div id="habit-manage-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- OUTCOME COMPLETION SHEET -->
+  <div class="drawer-backdrop" id="outcome-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="outcome-sheet-title">
+    <div class="bottom-sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="outcome-sheet-title">Đóng dấu kết quả hoàn thành</h2>
+        <button type="button" class="btn-outline" id="close-outcome-sheet-btn" style="min-height:36px;padding:6px 12px;">Đóng</button>
+      </div>
+      <form id="outcome-form">
+        <input type="hidden" id="outcome-task-id">
+        <div class="form-field">
+          <label for="outcome-actual-mins">Thời gian làm thực tế (phút)</label>
+          <input type="number" id="outcome-actual-mins" class="form-input mono-num" min="1" max="900" required>
+        </div>
+        <div class="form-field">
+          <label for="outcome-result-text">Kết quả cụ thể đạt được</label>
+          <input type="text" id="outcome-result-text" class="form-input" required placeholder="VD: Hoàn thành 3 chương, ghi chú đầy đủ">
+        </div>
+        <button type="submit" class="btn-signal" style="width:100%;">Xác nhận hoàn thành &amp; Cộng Streak</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

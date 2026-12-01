@@ -1,0 +1,11 @@
+# Impeccable runtime & scratch artifacts
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/reference/
+.impeccable/config.local.json
+.agent/skills/impeccable/scripts/bin/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
