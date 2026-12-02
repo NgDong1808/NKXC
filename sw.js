@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nkxc-pwa-v1';
+const CACHE_NAME = 'nkxc-pwa-v2';
 const ASSETS = [
   './',
   './index.html',

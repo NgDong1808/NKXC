@@ -171,16 +171,128 @@
       reviews,
       freezeTokens: 2,
       frozenDates: [],
-      bestStreakRecord: 9
+      bestStreakRecord: 9,
+      cultivation: {
+        enabled: false,
+        stageIndex: 10, // Kim Đan · Trung Kỳ on demo data, ready for Kim Đan · Hậu Kỳ!
+        bonusQi: 20,
+        spiritStones: 30,
+        spentStones: 0,
+        equippedTitle: 'Kiếm Tâm Sơ Khởi',
+        unlockedTitles: ['Đạo Hữu Nhập Môn', 'Kiếm Tâm Sơ Khởi']
+      }
     };
+  }
+
+  // 33 Cultivation Stages: Phàm Nhân + 8 Major Realms x 4 Sub-stages
+  const MAJOR_REALMS = [
+    'Phàm Nhân',
+    'Luyện Khí',
+    'Trúc Cơ',
+    'Kim Đan',
+    'Nguyên Anh',
+    'Hóa Thần',
+    'Luyện Hư',
+    'Đại Thừa',
+    'Độ Kiếp'
+  ];
+
+  const CULTIVATION_STAGES = (function buildStages() {
+    const list = [{ majorIndex: 0, major: 'Phàm Nhân', sub: 'Nhập Đạo', fullName: 'Phàm Nhân · Nhập Đạo', reqQi: 0 }];
+    const subs = ['Sơ Kỳ', 'Trung Kỳ', 'Hậu Kỳ', 'Đỉnh Phong'];
+    let threshold = 100;
+    let step = 90;
+    for (let m = 1; m < MAJOR_REALMS.length; m++) {
+      for (let s = 0; s < subs.length; s++) {
+        list.push({
+          majorIndex: m,
+          major: MAJOR_REALMS[m],
+          sub: subs[s],
+          fullName: `${MAJOR_REALMS[m]} · ${subs[s]}`,
+          reqQi: threshold
+        });
+        threshold += step;
+        step = Math.round(step * 1.16);
+      }
+    }
+    return list;
+  })();
+
+  const PAVILION_SHOP = [
+    {
+      id: 'pill_freeze',
+      type: 'consumable',
+      name: 'Hộ Tâm Đan (Bảo vệ Streak)',
+      desc: 'Cộng +1 Hộ Tâm Đan / Vé bảo vệ chuỗi để trấn áp Tâm Ma khi lỡ một ngày bận rộn.',
+      cost: 60
+    },
+    {
+      id: 'pill_qi',
+      type: 'consumable',
+      name: 'Tụ Linh Đan (+120 Tu Vi)',
+      desc: 'Tinh luyện linh khí thiên địa, lập tức cộng thêm +120 điểm Tu Vi vào đan điền.',
+      cost: 50
+    },
+    {
+      id: 'title_bat_dong',
+      type: 'title',
+      titleValue: 'Bất Động Minh Tâm',
+      name: 'Đạo Hiệu: Bất Động Minh Tâm',
+      desc: 'Danh hiệu khắc trên bảng điều phối dành cho tu sĩ giữ kỷ luật sắt đá.',
+      cost: 80
+    },
+    {
+      id: 'title_kiem_ton',
+      type: 'title',
+      titleValue: 'Trảm Việc Kiếm Tôn',
+      name: 'Đạo Hiệu: Trảm Việc Kiếm Tôn',
+      desc: 'Danh hiệu cao quý cho người chuyên dứt điểm việc ưu tiên cao đúng hẹn.',
+      cost: 150
+    },
+    {
+      id: 'title_vo_cuc',
+      type: 'title',
+      titleValue: 'Tiêu Dao Đạo Tổ',
+      name: 'Đạo Hiệu: Tiêu Dao Đạo Tổ',
+      desc: 'Đạo hiệu chí tôn biểu trưng cho cảnh giới làm chủ thời gian và tâm trí.',
+      cost: 300
+    }
+  ];
+
+  function ensureCultivationModel(st) {
+    if (!st.cultivation) {
+      st.cultivation = {
+        enabled: false,
+        stageIndex: 0,
+        bonusQi: 0,
+        spiritStones: 0,
+        spentStones: 0,
+        equippedTitle: 'Đạo Hữu Nhập Môn',
+        unlockedTitles: ['Đạo Hữu Nhập Môn']
+      };
+    }
+    if (!Array.isArray(st.cultivation.unlockedTitles) || st.cultivation.unlockedTitles.length === 0) {
+      st.cultivation.unlockedTitles = ['Đạo Hữu Nhập Môn'];
+    }
+    if (!st.cultivation.equippedTitle) {
+      st.cultivation.equippedTitle = st.cultivation.unlockedTitles[0];
+    }
+    return st.cultivation;
   }
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createDemoData();
+      if (!raw) {
+        const demo = createDemoData();
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get('cultivation') === '1') demo.cultivation.enabled = true;
+        } catch (_) {}
+        return demo;
+      }
       const parsed = JSON.parse(raw);
-      return Object.assign(
+      const merged = Object.assign(
         {
           isSampleData: false,
           tasks: [],
@@ -193,8 +305,19 @@
         },
         parsed
       );
+      ensureCultivationModel(merged);
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('cultivation') === '1') merged.cultivation.enabled = true;
+      } catch (_) {}
+      return merged;
     } catch (_) {
-      return createDemoData();
+      const demo = createDemoData();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('cultivation') === '1') demo.cultivation.enabled = true;
+      } catch (_) {}
+      return demo;
     }
   }
 
@@ -310,7 +433,72 @@
     return task;
   }
 
+  function computeCultivationStats() {
+    const cult = ensureCultivationModel(state);
+    // Passive Qi always accumulates from real work even when Tu Tiên UI is toggled off!
+    let earnedQiFromWork = 0;
+    let earnedStonesFromWork = 0;
+
+    state.tasks.forEach((t) => {
+      const mins = Number(t.actualMinutes) || 0;
+      earnedQiFromWork += mins * 2; // +2 Linh Khí per minute of Focus / actual work
+      if (t.completed) {
+        const prioQi = t.priority === 'high' ? 50 : t.priority === 'medium' ? 32 : 20;
+        const prioStones = t.priority === 'high' ? 12 : t.priority === 'medium' ? 8 : 5;
+        earnedQiFromWork += prioQi;
+        earnedStonesFromWork += prioStones;
+      }
+    });
+
+    Object.values(state.habitLogs || {}).forEach((arr) => {
+      if (Array.isArray(arr)) {
+        earnedQiFromWork += arr.length * 12;
+        earnedStonesFromWork += arr.length * 2;
+      }
+    });
+
+    Object.values(state.reviews || {}).forEach((rev) => {
+      if (rev && (rev.win || rev.note || rev.rating)) {
+        earnedQiFromWork += 15;
+        earnedStonesFromWork += 4;
+      }
+    });
+
+    const totalQi = Math.max(0, earnedQiFromWork + (Number(cult.bonusQi) || 0));
+    const availableStones = Math.max(
+      0,
+      earnedStonesFromWork + (Number(cult.spiritStones) || 0) - (Number(cult.spentStones) || 0)
+    );
+
+    const stageIdx = Math.min(CULTIVATION_STAGES.length - 1, Math.max(0, Number(cult.stageIndex) || 0));
+    const currentStage = CULTIVATION_STAGES[stageIdx];
+    const nextStage = stageIdx < CULTIVATION_STAGES.length - 1 ? CULTIVATION_STAGES[stageIdx + 1] : null;
+
+    let progressPct = 100;
+    let canBreakthrough = false;
+    if (nextStage) {
+      const span = Math.max(1, nextStage.reqQi - currentStage.reqQi);
+      const intoStage = Math.max(0, totalQi - currentStage.reqQi);
+      progressPct = Math.min(100, Math.round((intoStage / span) * 100));
+      canBreakthrough = totalQi >= nextStage.reqQi;
+    }
+
+    return {
+      enabled: Boolean(cult.enabled),
+      stageIdx,
+      currentStage,
+      nextStage,
+      totalQi,
+      availableStones,
+      progressPct,
+      canBreakthrough,
+      equippedTitle: cult.equippedTitle
+    };
+  }
+
   function syncTimerUI() {
+    const cult = ensureCultivationModel(state);
+    const isCult = Boolean(cult.enabled);
     const readout = formatMMSS(focusRemainingSec);
     document.getElementById('dock-timer-readout').textContent = readout;
     document.getElementById('main-focus-clock').textContent = readout;
@@ -320,12 +508,30 @@
 
     const isRunning = Boolean(focusInterval);
     document.getElementById('dock-live-dot').classList.toggle('running', isRunning);
-    document.getElementById('dock-toggle-text').textContent = isRunning ? 'Tạm dừng' : 'Bắt đầu';
-    document.getElementById('focus-main-toggle').textContent = isRunning ? 'Tạm dừng đồng hồ' : 'Bắt đầu tập trung';
+    document.getElementById('dock-toggle-text').textContent = isRunning
+      ? 'Xuất quan'
+      : isCult
+      ? 'Bế quan'
+      : 'Bắt đầu';
+    document.getElementById('focus-main-toggle').textContent = isRunning
+      ? isCult
+        ? 'Tạm dừng bế quan'
+        : 'Tạm dừng đồng hồ'
+      : isCult
+      ? 'Bắt đầu Bế Quan Tu Luyện'
+      : 'Bắt đầu tập trung';
+
+    document.getElementById('heading-focus-station').textContent = isCult
+      ? 'Động Phủ Bế Quan Tụ Linh Khí'
+      : 'Buồng tập trung bấm giờ thực tế';
 
     const task = getActiveFocusTask();
     document.getElementById('dock-status-label').textContent = isRunning
-      ? 'Đang bấm giờ làm việc thực tế'
+      ? isCult
+        ? 'Đang vận công hấp thu linh khí (+2 Tu Vi / phút)'
+        : 'Đang bấm giờ làm việc thực tế'
+      : isCult
+      ? 'Động phủ sẵn sàng bế quan luyện công'
       : 'Sẵn sàng bấm giờ làm việc thực tế';
     document.getElementById('dock-task-title').textContent = task
       ? `${task.startTime} · ${task.title}`
@@ -357,15 +563,27 @@
 
   function commitFocusMinutes(minutesToAdd) {
     if (minutesToAdd <= 0) return;
+    const isCult = Boolean(ensureCultivationModel(state).enabled);
     const task = getActiveFocusTask();
     if (task) {
       task.actualMinutes = (task.actualMinutes || 0) + minutesToAdd;
       state.isSampleData = false;
       saveState();
-      showToast(`Đã cộng +${minutesToAdd} phút thực tế vào "${task.title}"`);
+      showToast(
+        isCult
+          ? `Xuất quan mỹ mãn! +${minutesToAdd * 2} Tu Vi vào "${task.title}"`
+          : `Đã cộng +${minutesToAdd} phút thực tế vào "${task.title}"`
+      );
       renderAll();
     } else {
-      showToast(`Đã hoàn thành ${minutesToAdd} phút tập trung!`);
+      ensureCultivationModel(state).bonusQi += minutesToAdd * 2;
+      saveState();
+      showToast(
+        isCult
+          ? `Bế quan hoàn tất! Đan điền thu nhận +${minutesToAdd * 2} Tu Vi!`
+          : `Đã hoàn thành ${minutesToAdd} phút tập trung!`
+      );
+      renderAll();
     }
   }
 
@@ -398,8 +616,61 @@
   function renderHeader() {
     document.getElementById('header-date-label').textContent = formatVNDate(todayKey);
     const { current } = computeStreaks();
-    document.getElementById('streak-count-text').textContent = `${current} NGÀY`;
-    document.getElementById('freeze-count-text').textContent = `${state.freezeTokens} Bảo vệ`;
+    const cStats = computeCultivationStats();
+    const isCult = cStats.enabled;
+
+    document.getElementById('streak-count-text').textContent = isCult
+      ? `${current} ĐẠO TÂM`
+      : `${current} NGÀY`;
+    document.getElementById('freeze-count-text').textContent = isCult
+      ? `${state.freezeTokens} Đan`
+      : `${state.freezeTokens} Bảo vệ`;
+
+    // Toggle button state
+    const toggleBtn = document.getElementById('cultivation-toggle-btn');
+    const toggleLbl = document.getElementById('cultivation-toggle-label');
+    if (toggleBtn && toggleLbl) {
+      toggleBtn.classList.toggle('active', isCult);
+      toggleBtn.setAttribute('aria-pressed', String(isCult));
+      toggleLbl.textContent = isCult ? 'Tu Tiên' : 'Tu Tiên';
+    }
+
+    // Cultivation header bar
+    const cultBar = document.getElementById('cultivation-header-bar');
+    if (cultBar) {
+      cultBar.hidden = !isCult;
+      if (isCult) {
+        document.getElementById('realm-name-badge').textContent = cStats.currentStage.fullName;
+        document.getElementById('dao-title-display').textContent = cStats.equippedTitle;
+        document.getElementById('spirit-stone-count').textContent = `${cStats.availableStones} Linh Thạch`;
+
+        const fillEl = document.getElementById('header-qi-fill');
+        fillEl.style.width = `${cStats.progressPct}%`;
+        fillEl.classList.toggle('bottleneck', cStats.canBreakthrough);
+
+        document.getElementById('header-qi-numbers').textContent = cStats.nextStage
+          ? `${cStats.totalQi} / ${cStats.nextStage.reqQi} Tu Vi${cStats.canBreakthrough ? ' (Viên mãn)' : ''}`
+          : `${cStats.totalQi} Tu Vi · Đỉnh Phong Chí Tôn`;
+
+        const tribBtn = document.getElementById('open-tribulation-btn');
+        tribBtn.hidden = !cStats.canBreakthrough;
+      }
+    }
+
+    // Heart Demon (Tâm Ma) check when yesterday missed activity & user has past history
+    const demonBanner = document.getElementById('heart-demon-banner');
+    if (demonBanner) {
+      const yesterday = shiftDateKey(todayKey, -1);
+      const hadPriorHistory = state.tasks.some((t) => t.date < yesterday && t.completed);
+      const yesterdayMissed = !isDateActive(yesterday) && hadPriorHistory;
+      demonBanner.hidden = !(isCult && yesterdayMissed);
+      if (isCult && yesterdayMissed) {
+        document.getElementById('heart-demon-desc').textContent =
+          state.freezeTokens > 0
+            ? `Hôm qua (${yesterday.split('-').reverse().join('/')}) khuyết thiếu tu luyện, Tâm Ma đang quấy nhiễu chuỗi đạo tâm. Bạn còn ${state.freezeTokens} Hộ Tâm Đan.`
+            : `Hôm qua khuyết thiếu tu luyện! Hãy vào Tàng Bảo Các đổi Hộ Tâm Đan hoặc lập tức hoàn thành công khóa hôm nay để củng cố đạo tâm.`;
+      }
+    }
 
     const banner = document.getElementById('sample-data-banner');
     banner.hidden = !state.isSampleData;
@@ -779,12 +1050,25 @@
     });
 
     // Streak Milestones
-    const milestones = [
-      { days: 7, title: 'Khởi nhịp bền bỉ' },
-      { days: 14, title: 'Đường ray kỷ luật' },
-      { days: 30, title: 'Thói quen thép' },
-      { days: 100, title: 'Bậc thầy điều phối' }
-    ];
+    const cStats = computeCultivationStats();
+    const isCult = cStats.enabled;
+    const milestones = isCult
+      ? [
+          { days: 7, title: 'Trúc Đạo Sơ Thành' },
+          { days: 14, title: 'Đạo Tâm Bất Động' },
+          { days: 30, title: 'Kim Đan Bất Hoại' },
+          { days: 100, title: 'Vạn Kiếp Bất Diệt' }
+        ]
+      : [
+          { days: 7, title: 'Khởi nhịp bền bỉ' },
+          { days: 14, title: 'Đường ray kỷ luật' },
+          { days: 30, title: 'Thói quen thép' },
+          { days: 100, title: 'Bậc thầy điều phối' }
+        ];
+    const mHeading = document.getElementById('milestones-section-heading');
+    if (mHeading) {
+      mHeading.textContent = isCult ? 'Cột mốc Đạo Tâm Liên Tiếp' : 'Cột mốc kỷ luật Streak';
+    }
     const mGrid = document.getElementById('streak-milestones-grid');
     mGrid.innerHTML = '';
     milestones.forEach((m) => {
@@ -800,6 +1084,84 @@
       `;
       mGrid.appendChild(box);
     });
+
+    // Render Cultivation Realm Ladder & Pavilion Shop when enabled
+    const cultSection = document.getElementById('cultivation-stats-section');
+    if (cultSection) {
+      cultSection.hidden = !isCult;
+      if (isCult) {
+        document.getElementById('cultivation-stage-counter').textContent = `Tầng ${cStats.stageIdx + 1} / ${CULTIVATION_STAGES.length} · ${cStats.currentStage.fullName}`;
+        document.getElementById('pavilion-stone-balance').textContent = `${cStats.availableStones} Linh Thạch`;
+
+        const ladder = document.getElementById('cultivation-realm-ladder');
+        ladder.innerHTML = '';
+        MAJOR_REALMS.forEach((rName, rIdx) => {
+          const stepEl = document.createElement('div');
+          const curMajor = cStats.currentStage.majorIndex;
+          stepEl.className = `realm-step${rIdx < curMajor ? ' reached' : ''}${rIdx === curMajor ? ' current' : ''}`;
+          stepEl.innerHTML = `<div>${rName}</div><div class="mono-num" style="font-size:0.6875rem;margin-top:2px;opacity:0.85;">${rIdx === curMajor ? cStats.currentStage.sub : rIdx < curMajor ? 'Viên mãn' : 'Chưa mở'}</div>`;
+          ladder.appendChild(stepEl);
+        });
+
+        const shopGrid = document.getElementById('pavilion-shop-grid');
+        shopGrid.innerHTML = '';
+        const cultModel = ensureCultivationModel(state);
+        PAVILION_SHOP.forEach((item) => {
+          const isUnlockedTitle =
+            item.type === 'title' && cultModel.unlockedTitles.includes(item.titleValue);
+          const isEquipped = item.type === 'title' && cultModel.equippedTitle === item.titleValue;
+
+          const card = document.createElement('div');
+          card.className = 'pavilion-item';
+          let btnLabel = `Đổi (${item.cost} Linh Thạch)`;
+          if (isEquipped) btnLabel = 'Đang đeo Đạo Hiệu';
+          else if (isUnlockedTitle) btnLabel = 'Trang bị Đạo Hiệu';
+
+          card.innerHTML = `
+            <div>
+              <div class="pavilion-item-title">${escapeHTML(item.name)}</div>
+              <p class="pavilion-item-desc">${escapeHTML(item.desc)}</p>
+            </div>
+            <button type="button" class="${isEquipped ? 'btn-outline' : 'btn-forest'}" style="width:100%;min-height:38px;" ${isEquipped ? 'disabled' : ''}>
+              <span>${btnLabel}</span>
+            </button>
+          `;
+
+          const actBtn = card.querySelector('button');
+          actBtn.addEventListener('click', () => {
+            const latest = computeCultivationStats();
+            if (isUnlockedTitle) {
+              cultModel.equippedTitle = item.titleValue;
+              saveState();
+              showToast(`Đã trang bị Đạo Hiệu "${item.titleValue}"!`);
+              renderAll();
+              return;
+            }
+            if (latest.availableStones < item.cost) {
+              showToast(`Chưa đủ Linh Thạch (Cần ${item.cost}, hiện có ${latest.availableStones})`);
+              return;
+            }
+            cultModel.spentStones = (Number(cultModel.spentStones) || 0) + item.cost;
+            if (item.id === 'pill_freeze') {
+              state.freezeTokens = (Number(state.freezeTokens) || 0) + 1;
+              showToast('Luyện thành +1 Hộ Tâm Đan (Bảo vệ chuỗi)!');
+            } else if (item.id === 'pill_qi') {
+              cultModel.bonusQi = (Number(cultModel.bonusQi) || 0) + 120;
+              showToast('Phục dụng Tụ Linh Đan: +120 Tu Vi!');
+            } else if (item.type === 'title') {
+              cultModel.unlockedTitles.push(item.titleValue);
+              cultModel.equippedTitle = item.titleValue;
+              showToast(`Đã lĩnh ngộ & trang bị Đạo Hiệu "${item.titleValue}"!`);
+            }
+            state.isSampleData = false;
+            saveState();
+            renderAll();
+          });
+
+          shopGrid.appendChild(card);
+        });
+      }
+    }
   }
 
   function renderAll() {
@@ -921,11 +1283,82 @@
     });
 
     // Backdrop click close
-    ['task-sheet-backdrop', 'habit-sheet-backdrop', 'outcome-sheet-backdrop'].forEach((id) => {
+    ['task-sheet-backdrop', 'habit-sheet-backdrop', 'outcome-sheet-backdrop', 'tribulation-sheet-backdrop'].forEach((id) => {
       const el = document.getElementById(id);
+      if (!el) return;
       el.addEventListener('click', (e) => {
         if (e.target === el) el.classList.remove('open');
       });
+    });
+
+    // Cultivation Mode Toggle, Tribulation & Heart Demon Suppression
+    document.getElementById('cultivation-toggle-btn').addEventListener('click', () => {
+      const cult = ensureCultivationModel(state);
+      cult.enabled = !cult.enabled;
+      saveState();
+      showToast(
+        cult.enabled
+          ? 'Đã mở Linh Nhãn Tu Tiên! Mọi việc làm & giờ tập trung đều hóa thành Tu Vi.'
+          : 'Đã chuyển về chế độ Kỷ Luật Thường (Tu Vi vẫn âm thầm tích lũy).'
+      );
+      renderAll();
+    });
+
+    document.getElementById('open-pavilion-shortcut').addEventListener('click', () => {
+      const statsTab = document.querySelector('.tab-item[data-tab="stats"]');
+      if (statsTab) statsTab.click();
+      setTimeout(() => {
+        const sec = document.getElementById('cultivation-stats-section');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    });
+
+    function getTribulationChance(nextStageIdx) {
+      const { current } = computeStreaks();
+      const majorJump = nextStageIdx % 4 === 1; // Breaking into a brand-new Major Realm
+      const base = majorJump ? 72 : 88;
+      return Math.min(98, base + Math.min(20, current * 2));
+    }
+
+    document.getElementById('open-tribulation-btn').addEventListener('click', () => {
+      const cStats = computeCultivationStats();
+      if (!cStats.nextStage) return;
+      const chance = getTribulationChance(cStats.stageIdx + 1);
+      document.getElementById('tribulation-target-realm').textContent = cStats.nextStage.fullName;
+      document.getElementById('tribulation-chance-label').textContent = `Tỷ lệ độ kiếp thành công: ${chance}% (Nhờ chuỗi Đạo Tâm hiện tại)`;
+      document.getElementById('tribulation-sheet-backdrop').classList.add('open');
+    });
+
+    document.getElementById('close-tribulation-sheet-btn').addEventListener('click', () => {
+      document.getElementById('tribulation-sheet-backdrop').classList.remove('open');
+    });
+
+    document.getElementById('confirm-tribulation-btn').addEventListener('click', () => {
+      const cult = ensureCultivationModel(state);
+      const cStats = computeCultivationStats();
+      if (!cStats.canBreakthrough || !cStats.nextStage) {
+        document.getElementById('tribulation-sheet-backdrop').classList.remove('open');
+        return;
+      }
+      const chance = getTribulationChance(cStats.stageIdx + 1);
+      const roll = Math.random() * 100;
+      if (roll <= chance) {
+        cult.stageIndex = cStats.stageIdx + 1;
+        cult.spiritStones = (Number(cult.spiritStones) || 0) + 20;
+        playFinishTone();
+        showToast(`ĐỘ KIẾP ĐẠI THÀNH! Chúc mừng đạo hữu bước vào ${cStats.nextStage.fullName} (+20 Linh Thạch)!`);
+      } else {
+        cult.bonusQi = (Number(cult.bonusQi) || 0) - 35;
+        showToast('Thiên lôi quá mạnh, hao tổn 35 Tu Vi! Hãy làm thêm 1 đầu việc để tích tụ lại rồi đột phá tiếp.');
+      }
+      state.isSampleData = false;
+      saveState();
+      document.getElementById('tribulation-sheet-backdrop').classList.remove('open');
+      renderAll();
+    });
+
+    document.getElementById('suppress-demon-btn').addEventListener('click', () => {
+      document.getElementById('use-freeze-btn').click();
     });
 
     // Save Task Form
@@ -981,19 +1414,37 @@
       renderAll();
     });
 
-    // Outcome Completion Form
+    // Outcome Completion Form (with High-Priority Enlightenment Chance in Cultivation system)
     document.getElementById('outcome-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = document.getElementById('outcome-task-id').value;
       const task = state.tasks.find((t) => t.id === id);
       if (task) {
+        const wasDone = task.completed;
         task.completed = true;
         task.actualMinutes = Math.max(1, Number(document.getElementById('outcome-actual-mins').value) || task.estMinutes);
         task.outcome = document.getElementById('outcome-result-text').value.trim();
+
+        const cultModel = ensureCultivationModel(state);
+        let enlightened = false;
+        if (!wasDone && task.priority === 'high' && Math.random() < 0.25) {
+          enlightened = true;
+          cultModel.bonusQi = (Number(cultModel.bonusQi) || 0) + 50;
+          cultModel.spiritStones = (Number(cultModel.spiritStones) || 0) + 12;
+        }
+
         state.isSampleData = false;
         saveState();
         playFinishTone();
-        showToast('Đã đóng dấu kết quả & cập nhật chuỗi Streak!');
+        if (cultModel.enabled) {
+          showToast(
+            enlightened
+              ? 'ĐỐN NGỘ ĐẠO LÝ! Hoàn thành việc Ưu tiên cao nhân đôi cơ duyên (+100 Tu Vi, +24 Linh Thạch)!'
+              : 'Công khóa viên mãn! Đã cộng Tu Vi, Linh Thạch & củng cố Đạo Tâm!'
+          );
+        } else {
+          showToast('Đã đóng dấu kết quả & cập nhật chuỗi Streak!');
+        }
       }
       document.getElementById('outcome-sheet-backdrop').classList.remove('open');
       renderAll();
@@ -1104,6 +1555,7 @@
 
     // Sample Data Clear / Restore & JSON Backup
     function clearSampleAndReset() {
+      const keepCultEnabled = Boolean(ensureCultivationModel(state).enabled);
       state = {
         isSampleData: false,
         tasks: [],
@@ -1115,7 +1567,16 @@
         reviews: {},
         freezeTokens: 2,
         frozenDates: [],
-        bestStreakRecord: 0
+        bestStreakRecord: 0,
+        cultivation: {
+          enabled: keepCultEnabled,
+          stageIndex: 0,
+          bonusQi: 0,
+          spiritStones: 0,
+          spentStones: 0,
+          equippedTitle: 'Đạo Hữu Nhập Môn',
+          unlockedTitles: ['Đạo Hữu Nhập Môn']
+        }
       };
       activeFocusTaskId = '';
       saveState();
@@ -1176,5 +1637,17 @@
   }
 
   bindEvents();
+  try {
+    const rawHash = window.location.hash.replace(/^#/, '').replace(/,/g, '&');
+    const params = new URLSearchParams(window.location.search || rawHash);
+    if (params.get('cultivation') === '1') {
+      ensureCultivationModel(state).enabled = true;
+    }
+    const tabParam = params.get('tab');
+    if (tabParam) {
+      const targetBtn = document.querySelector(`.tab-item[data-tab="${tabParam}"]`);
+      if (targetBtn) targetBtn.click();
+    }
+  } catch (_) {}
   renderAll();
 })();

@@ -37,6 +37,11 @@ NKXC là trạm điều phối công việc, mục tiêu hằng ngày và kỷ l
 - **Lịch (Calendar View):** Lịch tháng trực quan hiển thị mật độ công việc, trạng thái hoàn thành từng ngày, chạm vào ngày bất kỳ để xem/lên lịch công việc và nhật ký của ngày đó.
 - **Thống kê tháng & Chuỗi Streak:** Tổng số việc hoàn thành, tỷ lệ đạt mục tiêu (%), tổng giờ tập trung trong tháng, phân bổ theo mức độ ưu tiên, Heatmap năng suất kiểu GitHub, chuỗi Streak hiện tại / kỷ lục, huy hiệu cột mốc (7, 14, 30, 100 ngày) và vé bảo vệ chuỗi (Streak Freeze).
 - **Nhật ký phản tư cuối ngày (Daily Review):** Chấm điểm ngày làm việc (1–5 sao) và ghi chú kết quả / bài học rút ra.
+- **Chế độ Tu Tiên tùy chọn (Cultivation Leveling Mode):** Nút gạt bật/tắt linh hoạt (`Kỷ Luật Thường` ↔ `Chế Độ Tu Tiên`) trong khi Tu Vi vẫn tự động tích lũy ngầm từ mọi công việc, giờ tập trung, thói quen và phản tư. Bao gồm:
+  - **Hệ thống 9 Đại Cảnh Giới (33 tầng):** Phàm Nhân → Luyện Khí → Trúc Cơ → Kim Đan → Nguyên Anh → Hóa Thần → Luyện Hư → Đại Thừa → Độ Kiếp (mỗi cảnh giới chia 4 tiểu cảnh: Sơ Kỳ, Trung Kỳ, Hậu Kỳ, Đỉnh Phong).
+  - **Bế Quan Tu Luyện & Ngộ Đạo:** Bấm giờ Focus chuyển hóa thành *Bế Quan Tu Luyện* (+Linh Khí mỗi phút thực tế); hoàn thành công việc ưu tiên cao tăng mạnh Tu Vi và có xác suất *Đốn Ngộ* nhân đôi thu hoạch.
+  - **Độ Kiếp Đột Phá & Trấn Áp Tâm Ma:** Khi đầy bình cảnh Tu Vi của tầng hiện tại, người dùng thực hiện nghi thức *Độ Kiếp Đột Phá* lên cảnh giới mới; cảnh báo *Tâm Ma xâm nhập* khi có nguy cơ đứt chuỗi Streak ngày hôm qua và dùng *Hộ Tâm Đan* (vé bảo vệ) để trấn áp.
+  - **Linh Thạch & Tàng Bảo Các:** Tích lũy Linh Thạch từ hoàn thành công việc để đổi *Hộ Tâm Đan* (Streak Freeze), *Tụ Linh Đan* (+Tu Vi) hoặc mở khóa *Đạo Hiệu* cá nhân hiển thị trên bảng điều phối.
 - **Lưu trữ & Sao lưu:** Lưu trữ bền vững qua `localStorage`, hỗ trợ Xuất (Export) và Nhập (Import) tệp `.json` trực tiếp để lưu vào iPhone Files / iCloud Drive, kèm dữ liệu mẫu minh họa có nhãn rõ ràng có thể xóa sạch trong 1 chạm.
 - **Ràng buộc kỹ thuật:** 0 phụ thuộc build step, chạy trực tiếp trên GitHub Pages (`https://ngdong1808.github.io/NKXC/`), hoạt động mượt khi mất mạng nhờ Service Worker.
 

@@ -257,6 +257,7 @@ Tactile, compact dispatch controls engineered for single-thumb certainty with `4
 - **Shinkansen Chrono-Timetable Rail (`.timetable-rail`):** Vertically connects every scheduled task along a `2px` `--forest-deep` track (`left: 72px`) with `14px` `.station-node` circles that reflect priority and completion (`--surface-paper` hollow ring for pending, `--signal-orange-bright` filled for high priority, solid `--forest-deep` for completed).
 - **Canopy Focus Dock (`.focus-dock`):** Always-accessible live timer bar embedded inside the top header (`#14494B` fill, `12px` radius, `1px solid rgba(255, 255, 255, 0.22)`), displaying a `#FF7A45` `.live-dot`, bound task title, tabular countdown (`1.375rem`), and instant start/add buttons.
 - **Monthly Productivity Heatmap (`.heatmap-wrap`):** 7-column square cell matrix (`.heat-cell`, `6px` radius, monospace day numbers) stepping across five calibrated intensity levels from warm ivory (`.heat-0`), soft teal (`.heat-1: #CBE2E0`, `.heat-2: #7BB5B3`), deep forest (`.heat-3`), to peak signal orange (`.heat-4`).
+- **Optional Cultivation Realm Layer (`.cultivation-banner`, `.realm-ladder`, `.pavilion-grid`):** Toggleable via `.cultivation-toggle-pill` in the station canopy without altering the core JR Timetablepalette or tokens—using `--forest-mid` canopy drawers, `--amber-tint` / `--amber-ink` `.realm-seal` pills, tabular `.qi-track` progress bars, 9-step `.realm-step` progression cells, and `.pavilion-item` exchange cards on `--bg-ivory`.
 
 ## Do's and Don'ts
 

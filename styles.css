@@ -222,8 +222,9 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .brand-cluster {
@@ -263,7 +264,7 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: flex-end;
 }
 
@@ -1477,6 +1478,240 @@ button {
   padding: 28px 20px;
   text-align: center;
   color: var(--ink-secondary);
+}
+
+/* Cultivation Mode (Tu Tiên) System — Integrated inside the JR Timetable World */
+.cultivation-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.cultivation-toggle-pill:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.cultivation-toggle-pill.active {
+  background-color: var(--amber-tint);
+  color: var(--amber-ink);
+  border-color: var(--border-strong);
+}
+
+.cultivation-banner {
+  margin-top: 10px;
+  background-color: var(--forest-mid);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cultivation-banner[hidden] {
+  display: none !important;
+}
+
+.cultivation-top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.realm-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.realm-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--amber-tint);
+  color: var(--amber-ink);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.dao-title-tag {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.spirit-stone-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.qi-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qi-track {
+  flex: 1;
+  height: 9px;
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.qi-fill {
+  height: 100%;
+  background-color: var(--signal-orange-bright);
+  border-radius: var(--radius-pill);
+  width: 0%;
+  transition: width 0.28s var(--ease-out-expo);
+}
+
+.qi-fill.bottleneck {
+  background-color: var(--amber-tint);
+}
+
+.qi-numbers {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--forest-muted-on-dark);
+  white-space: nowrap;
+}
+
+.btn-tribulation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--signal-orange-bright);
+  color: #FFFFFF;
+  padding: 6px 12px;
+  min-height: 34px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.btn-tribulation:hover {
+  background-color: var(--signal-orange-ink);
+}
+
+/* Heart Demon (Tâm Ma) Warning Strip */
+.heart-demon-alert {
+  background-color: var(--danger-tint);
+  color: var(--danger-ink);
+  border: 1.5px solid var(--danger-ink);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heart-demon-alert[hidden] {
+  display: none !important;
+}
+
+/* Pavilion (Tàng Bảo Các) & Realm Ladder */
+.pavilion-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (min-width: 720px) {
+  .pavilion-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pavilion-item {
+  background-color: var(--bg-ivory);
+  border: 1.5px solid var(--border-rule);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pavilion-item-title {
+  font-size: 1.03125rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+.pavilion-item-desc {
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.realm-ladder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (min-width: 760px) {
+  .realm-ladder {
+    grid-template-columns: repeat(9, 1fr);
+  }
+}
+
+.realm-step {
+  border: 1.5px solid var(--border-rule);
+  background-color: var(--bg-ivory);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.realm-step.reached {
+  background-color: var(--forest-soft);
+  border-color: var(--forest-deep);
+  color: var(--forest-deep);
+}
+
+.realm-step.current {
+  background-color: var(--forest-deep);
+  border-color: var(--forest-deep);
+  color: #FFFFFF;
 }
 
 .toast-msg {

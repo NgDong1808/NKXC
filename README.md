@@ -11,6 +11,11 @@
 - **Lịch tháng trực quan (Calendar View):** Xem mật độ công việc đã lên lịch và đã hoàn thành theo từng ngày trong tháng.
 - **Thống kê hiệu suất tháng & Chuỗi Streak:** Tỷ lệ đạt mục tiêu (%), tổng giờ làm thực tế, phân bổ ưu tiên, bản đồ nhiệt năng suất (Heatmap), cột mốc Streak (7, 14, 30, 100 ngày) và **Vé bảo vệ chuỗi (Streak Freeze)**.
 - **Nhật ký phản tư cuối ngày (Daily Review):** Chấm điểm 1–5 sao, ghi nhận thành tựu trọng tâm và bài học cải thiện.
+- **Chế độ Tu Tiên tùy chọn (Cultivation Leveling Mode):** Bật/tắt linh hoạt bằng nút `Tu Tiên` ngay trên thanh đầu trang (Tu Vi vẫn tích lũy ngầm ngay cả khi tắt):
+  - **9 Đại Cảnh Giới (33 tầng):** *Phàm Nhân → Luyện Khí → Trúc Cơ → Kim Đan → Nguyên Anh → Hóa Thần → Luyện Hư → Đại Thừa → Độ Kiếp* (chia *Sơ Kỳ, Trung Kỳ, Hậu Kỳ, Đỉnh Phong*).
+  - **Bế Quan Tu Luyện & Đốn Ngộ:** Mỗi phút bấm giờ Focus cộng `+2 Tu Vi`; hoàn thành việc Ưu tiên cao có 25% cơ hội **Đốn Ngộ x2** Tu Vi & Linh Thạch.
+  - **Lôi Đài Độ Kiếp & Cảnh báo Tâm Ma:** Khi đầy bình cảnh Tu Vi sẽ mở nút **Độ Kiếp Đột Phá** (chuỗi Streak càng dài tỷ lệ thành công càng cao); cảnh báo **Tâm Ma** khi lỡ ngày hôm qua và dùng **Hộ Tâm Đan** để trấn áp.
+  - **Linh Thạch & Tàng Bảo Các:** Đổi Linh Thạch lấy *Hộ Tâm Đan* (bảo vệ Streak), *Tụ Linh Đan* (+120 Tu Vi) hoặc trang bị các **Đạo Hiệu** cá nhân (*Bất Động Minh Tâm, Trảm Việc Kiếm Tôn, Tiêu Dao Đạo Tổ*).
 - **Hoạt động Offline 100% & Sao lưu an toàn:** Lưu trữ bền vững trên thiết bị (`localStorage`), kèm chức năng Xuất / Nhập file `.json` vào ứng dụng **Tệp (Files / iCloud Drive)** trên iPhone.
 
 ## Cách tải về màn hình chính iPhone

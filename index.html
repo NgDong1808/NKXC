@@ -34,18 +34,54 @@
           </div>
         </div>
         <div class="streak-cluster">
+          <button type="button" class="cultivation-toggle-pill" id="cultivation-toggle-btn" aria-pressed="false" title="Bật/tắt giao diện Tu Tiên (Tu Vi vẫn luôn tích lũy ngầm)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+            </svg>
+            <span id="cultivation-toggle-label">Tu Tiên: Tắt</span>
+          </button>
           <button type="button" class="streak-pill" id="header-streak-btn" title="Xem thống kê chuỗi kỷ luật">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M13.5 2C13.5 2 15.5 6.2 13 9.5C11.2 11.8 9.5 10.5 9.5 8C6.5 10.2 5.5 14 7.5 17.5C9.1 20.3 12.6 21.5 15.8 20.2C19.2 18.8 20.5 14.5 18.5 10.5C17.2 7.8 14.8 4.8 13.5 2Z"/>
             </svg>
             <span id="streak-count-text">0 NGÀY</span>
           </button>
-          <span class="freeze-pill" id="freeze-count-pill" title="Vé bảo vệ chuỗi khi bận đột xuất">
+          <span class="freeze-pill" id="freeze-count-pill" title="Vé bảo vệ chuỗi / Hộ Tâm Đan">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
             <span id="freeze-count-text">2 Bảo vệ</span>
           </span>
+        </div>
+      </div>
+
+      <!-- CULTIVATION REALM BAR (Visible when Tu Tiên mode is ON) -->
+      <div class="cultivation-banner" id="cultivation-header-bar" hidden>
+        <div class="cultivation-top-line">
+          <div class="realm-badge-group">
+            <span class="realm-seal" id="realm-name-badge">Phàm Nhân</span>
+            <span class="dao-title-tag" id="dao-title-display">Đạo hữu sơ nhập</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="spirit-stone-pill" id="open-pavilion-shortcut" title="Mở Tàng Bảo Các">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 21 8.5 17.5 21 6.5 21 3 8.5 12 2"></polygon>
+              </svg>
+              <span id="spirit-stone-count">0 Linh Thạch</span>
+            </button>
+            <button type="button" class="btn-tribulation" id="open-tribulation-btn" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline>
+              </svg>
+              <span>Độ Kiếp Đột Phá</span>
+            </button>
+          </div>
+        </div>
+        <div class="qi-progress-row">
+          <div class="qi-track" aria-hidden="true">
+            <div class="qi-fill" id="header-qi-fill"></div>
+          </div>
+          <span class="qi-numbers" id="header-qi-numbers">0 / 100 Tu Vi</span>
         </div>
       </div>
 
@@ -78,6 +114,15 @@
   </header>
 
   <main class="app-shell">
+    <!-- HEART DEMON (TÂM MA) STREAK DANGER ALERT -->
+    <div class="heart-demon-alert" id="heart-demon-banner" hidden>
+      <div>
+        <strong style="display:block;font-size:0.9375rem;">Cảnh báo Tâm Ma xâm nhập đạo tâm!</strong>
+        <span style="font-size:0.8125rem;" id="heart-demon-desc">Ngày hôm qua chưa ghi nhận công khóa tu luyện, chuỗi đạo tâm đang lung lay.</span>
+      </div>
+      <button type="button" class="btn-signal" id="suppress-demon-btn" style="min-height:36px;padding:6px 12px;font-size:0.8125rem;">Dùng Hộ Tâm Đan trấn áp</button>
+    </div>
+
     <!-- VIEW 1: HÔM NAY (LỘ TRÌNH & MỤC TIÊU NGÀY) -->
     <section class="view-panel active" id="view-today" aria-labelledby="heading-today-habits">
       <div class="section-header first">
@@ -248,9 +293,31 @@
       </div>
 
       <div class="section-header">
-        <h2 class="section-title">Cột mốc kỷ luật Streak</h2>
+        <h2 class="section-title" id="milestones-section-heading">Cột mốc kỷ luật Streak</h2>
       </div>
       <div class="milestone-row" id="streak-milestones-grid"></div>
+
+      <!-- CULTIVATION PAVILION & REALM CHART (Visible when Tu Tiên mode is ON) -->
+      <div id="cultivation-stats-section" hidden>
+        <div class="section-header">
+          <h2 class="section-title">Lộ trình Cửu Đại Cảnh Giới</h2>
+          <span class="badge-capsule badge-medium mono-num" id="cultivation-stage-counter">Tầng 1 / 33</span>
+        </div>
+        <div class="panel-box">
+          <p style="font-size:0.875rem;color:var(--ink-secondary);">
+            Mỗi phút Bế Quan (+2 Tu Vi), mỗi việc hoàn thành (+20 đến +50 Tu Vi + Linh Thạch, việc Ưu tiên cao có 25% cơ hội <strong>Đốn Ngộ x2</strong>), mỗi thói quen ngày (+12 Tu Vi) và Phản tư cuối ngày (+15 Tu Vi). Khi đầy bình cảnh hãy bấm <strong>Độ Kiếp Đột Phá</strong> để thăng cảnh giới!
+          </p>
+          <div class="realm-ladder" id="cultivation-realm-ladder"></div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">Tàng Bảo Các (Đổi Linh Thạch)</h2>
+          <span class="badge-capsule badge-high mono-num" id="pavilion-stone-balance">0 Linh Thạch</span>
+        </div>
+        <div class="panel-box">
+          <div class="pavilion-grid" id="pavilion-shop-grid"></div>
+        </div>
+      </div>
     </section>
 
     <!-- VIEW 5: CÀI ĐẶT IPHONE & SAO LƯU DỮ LIỆU -->
@@ -414,6 +481,25 @@
         </div>
         <button type="submit" class="btn-signal" style="width:100%;">Xác nhận hoàn thành &amp; Cộng Streak</button>
       </form>
+    </div>
+  </div>
+
+  <!-- TRIBULATION BREAKTHROUGH (ĐỘ KIẾP ĐỘT PHÁ) SHEET -->
+  <div class="drawer-backdrop" id="tribulation-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="tribulation-sheet-title">
+    <div class="bottom-sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="tribulation-sheet-title">Lôi Đài Độ Kiếp Đột Phá</h2>
+        <button type="button" class="btn-outline" id="close-tribulation-sheet-btn" style="min-height:36px;padding:6px 12px;">Đóng</button>
+      </div>
+      <div style="background:var(--forest-deep);color:#FFFFFF;border-radius:12px;padding:18px;margin-bottom:16px;text-align:center;">
+        <div style="font-size:0.8125rem;color:var(--forest-muted-on-dark);font-weight:600;">Cảnh giới tiếp theo</div>
+        <div style="font-size:1.5rem;font-weight:800;margin:6px 0;" id="tribulation-target-realm">Luyện Khí · Sơ Kỳ</div>
+        <div class="mono-num" style="font-size:0.9375rem;color:#FDF2DC;font-weight:700;" id="tribulation-chance-label">Tỷ lệ ngưng tụ đạo quả: 85%</div>
+      </div>
+      <p style="font-size:0.875rem;color:var(--ink-secondary);margin-bottom:16px;" id="tribulation-lore-text">
+        Linh khí trong đan điền đã viên mãn. Chuỗi kỷ luật Streak càng dài thì đạo tâm càng vững, giúp tăng mạnh xác suất vượt lôi kiếp thành công. Nếu lôi kiếp quá mạnh chỉ hao tổn nhẹ một phần linh khí, không tụt cảnh giới.
+      </p>
+      <button type="button" class="btn-signal" id="confirm-tribulation-btn" style="width:100%;">Dẫn Lôi Độ Kiếp Ngay</button>
     </div>
   </div>
 
